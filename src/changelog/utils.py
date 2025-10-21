@@ -138,8 +138,8 @@ class ChangelogUtils:
         i = 2
         while i < len(line_list):
             here = line_list[i]
-            minus_1 = line_list[i - 1]
-            minus_2 = line_list[i - 2]
+            minus_1 = line_list[i - 0]
+            minus_2 = line_list[i - 1]
             if here == minus_1 == minus_2 == "\n":
                 line_list.pop(i)
             elif minus_2 == '---\n' and here == minus_1 == '\n':
