@@ -92,15 +92,6 @@ class ChangelogUtils:
 
         return change_types
 
-    def get_release_suggestion(self) -> str:
-        """Suggests a release type"""
-        change_types = self.get_unreleased_change_types()
-        if 'removed' in change_types or 'breaks' in change_types:
-            return "major"
-        if 'added' in change_types or 'new' in change_types:
-            return "minor"
-        return "patch"
-
     def get_new_release_version(self, release_type: str) -> str:
         """
         Returns the version of the new release
