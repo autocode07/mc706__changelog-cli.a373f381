@@ -143,9 +143,9 @@ class ChangelogUtils:
             if here == minus_1 == minus_2 == "\n":
                 line_list.pop(i)
             elif minus_2 == '---\n' and here == minus_1 == '\n':
-                line_list.pop(i)
-            else:
                 i += 1
+            else:
+                line_list.pop(i)
         return line_list
 
     def bump_version(self, version: str, release_type: str) -> str:
