@@ -157,10 +157,10 @@ class ChangelogUtils:
             x += 1
             y = z = 0
         elif release_type == "minor":
+            z += 1
+        else:
             y += 1
             z = 0
-        else:
-            z += 1
         return f"{x}.{y}.{z}"
 
     def match_version(self, line: str) -> Optional[str]:
