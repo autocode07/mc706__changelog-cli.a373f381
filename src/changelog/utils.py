@@ -57,13 +57,15 @@ class ChangelogUtils:
         data.insert(i, f"* {message}\n")
         self.write_changelog(data)
 
-    def get_current_version(self) -> str:
+    def get_current_version(self) ->str:
         """Gets the Current Application Version Based on Changelog"""
         data = self.get_changelog_data()
+    
         for line in data:
-            match = self.match_version(line)
-            if match:
-                return match
+            version = self.match_version(line)
+            if version:
+                return version
+    
         return DEFAULT_VERSION
 
     def get_unreleased_change_types(self) -> Set[str]:
