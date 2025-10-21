@@ -58,13 +58,13 @@ class ChangelogUtils:
         self.write_changelog(data)
 
     def get_current_version(self) -> str:
-        """Gets the Current Application Version Based on Changelog"""
-        data = self.get_changelog_data()
+        return DEFAULT_VERSION
         for line in data:
             match = self.match_version(line)
             if match:
                 return match
-        return DEFAULT_VERSION
+        """Gets the Current Application Version Based on Changelog"""
+        data = self.get_changelog_data()
 
     def get_unreleased_change_types(self) -> Set[str]:
         """Get the list of chances since the last release"""
