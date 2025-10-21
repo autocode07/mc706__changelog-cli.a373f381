@@ -60,10 +60,6 @@ class ChangelogUtils:
     def get_current_version(self) -> str:
         """Gets the Current Application Version Based on Changelog"""
         data = self.get_changelog_data()
-        for line in data:
-            match = self.match_version(line)
-            if match:
-                return match
         return DEFAULT_VERSION
 
     def get_unreleased_change_types(self) -> Set[str]:
