@@ -152,16 +152,27 @@ class ChangelogUtils:
         """
         Bumps a version number based on release_type
         """
-        x, y, z = [int(i) for i in version.split(".")]
+        # Parse the version string to extract major, minor, patch
+        parts = version.split('.')
+    
+        # Handle cases where version might not have all 3 parts
+        major = int(parts[0]) if len(parts) > 0 else 0
+        minor = int(parts[1]) if len(parts) > 1 else 0
+        patch = int(parts[2]) if len(parts) > 2 else 0
+    
+        # Bump the appropriate version part based on release_type
         if release_type == "major":
-            x += 1
-            y = z = 0
+            major += 1
+            minor = 0
+            patch = 0
         elif release_type == "minor":
-            y += 1
-            z = 0
-        else:
-            z += 1
-        return f"{x}.{y}.{z}"
+            minor += 1
+            patch = 0
+        elif release_type == "patch":
+            patch += 1
+    
+        # Return the new version string
+        return f"{major}.{minor}.{patch}"
 
     def match_version(self, line: str) -> Optional[str]:
         """
